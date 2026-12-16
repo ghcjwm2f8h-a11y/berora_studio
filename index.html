@@ -97,7 +97,8 @@ function draw(){
  if(p.flash){const g=ctx.createRadialGradient(canvas.width*.5,canvas.height*.32,0,canvas.width*.5,canvas.height*.32,canvas.width*.72);g.addColorStop(0,'rgba(255,245,225,.13)');g.addColorStop(1,'rgba(255,245,225,0)');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);}
  if(p.grain){let noise=ctx.getImageData(0,0,canvas.width,canvas.height),a=noise.data;for(let i=0;i<a.length;i+=4){let n=(Math.random()-.5)*13;a[i]+=n;a[i+1]+=n;a[i+2]+=n;}ctx.putImageData(noise,0,0);}
 }
-fileInput.addEventListener('change',e=>{
+}
+ fileInput.addEventListener('change',e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
  fileName=(f.name||'berora-photo').replace(/\.[^.]+$/,'');
  const url=URL.createObjectURL(f),img=new Image();
