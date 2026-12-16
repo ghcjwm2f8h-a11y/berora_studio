@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>BERORA Studio</title>
+<style>
+:root{--gold:#c8a45d;--gold2:#e0c27e;--bg:#090909;--panel:#151515;--muted:#a9a39a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 15px;border-bottom:1px solid #28231a;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:2}
+.brand{font-family:Georgia,serif;letter-spacing:5px;font-size:24px;color:var(--gold2)}.sub{font-size:10px;letter-spacing:3px;color:#aaa;margin-top:4px}
+main{max-width:760px;margin:auto;padding:18px 16px 44px}
+h1{font:normal 25px Georgia,serif;margin:7px 0 5px}.intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.upload{border:1px dashed #8c713e;border-radius:16px;padding:17px;text-align:center;background:linear-gradient(140deg,#17140f,#101010);margin-bottom:16px}
+.upload label{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:11px 18px;border-radius:30px;font-size:14px;cursor:pointer}
+.upload p{color:#a9a39a;font-size:12px;margin:10px 0 0}input[type=file]{display:none}
+.stage{background:#111;border:1px solid #30291d;border-radius:16px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative}
+#canvas{display:none;max-width:100%;max-height:65vh;object-fit:contain}#empty{padding:60px 15px;text-align:center;color:#777;font-size:14px}
+.section{margin:23px 0 12px;display:flex;align-items:center;justify-content:space-between}.section h2{font:normal 18px Georgia,serif;margin:0;color:#e7d5ad}.section small{color:#8e887e}
+.effects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.effect{background:#151515;color:#eee;border:1px solid #39332a;border-radius:12px;padding:13px 11px;text-align:left;min-height:62px;cursor:pointer}
+.effect strong{display:block;font-size:13px;font-weight:600}.effect span{display:block;color:#918a7e;font-size:10px;margin-top:5px}
+.effect.active{border-color:var(--gold);background:#211b10;box-shadow:inset 0 0 0 1px #8f713b}
+.controls{background:#141414;border:1px solid #30291d;border-radius:14px;padding:15px}
+.control{margin:10px 0 17px}.control:last-child{margin-bottom:2px}.controltop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:#ddd}
+output{color:var(--gold2);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button.primary,button.secondary{border-radius:30px;padding:13px 12px;font-size:14px;cursor:pointer}
+.primary{background:linear-gradient(120deg,#b18b48,#e0c27e);border:0;color:#17120a;font-weight:700}
+.secondary{background:#151515;border:1px solid #76603a;color:#e6d5ae}
+button:disabled{opacity:.38;cursor:not-allowed}
+.note{font-size:11px;line-height:1.5;color:#8d877d;margin:17px 2px}
+footer{text-align:center;color:#716b62;font-size:10px;letter-spacing:2px;padding:22px}
+@media(min-width:600px){.effects{grid-template-columns:repeat(4,minmax(0,1fr))}.effect{min-height:76px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BERORA</div><div class="sub">STUDIO · PHOTO EDITOR</div></div><div style="color:var(--gold);font-size:11px;letter-spacing:2px">GOLD EDITION</div></header>
+<main>
+<h1>Your photo, your signature.</h1><p class="intro">Fotoğrafını yükle, görünümünü seç ve kendi dokunuşunu yap.</p>
+<div class="upload"><label for="photo">＋ Fotoğraf yükle</label><input id="photo" type="file" accept="image/*"><p>JPG, PNG veya HEIC · Fotoğrafın bu cihazda işlenir.</p></div>
+<div class="stage"><div id="empty">Fotoğrafın burada görünecek ✦<br><span style="font-size:11px;color:#5f5b54">Başlamak için yukarıdan fotoğraf yükle</span></div><canvas id="canvas"></canvas></div>
+<div class="section"><h2>Signature Effects</h2><small>8 özel görünüm</small></div>
+<div class="effects" id="effects">
+<button class="effect active" data-effect="g7"><strong>Canon G7X Flash</strong><span>Net · parlak flaş</span></button>
+<button class="effect" data-effect="pap"><strong>Paparazzi Flash</strong><span>Sert flaş · gece çekimi</span></button>
+<button class="effect" data-effect="vintage"><strong>Vintage Film</strong><span>Soluk analog tonlar</span></button>
+<button class="effect" data-effect="cinema"><strong>Cinematic</strong><span>Derin gölgeler</span></button>
+<button class="effect" data-effect="golden"><strong>Golden Hour</strong><span>Sıcak gün batımı</span></button>
+<button class="effect" data-effect="90s"><strong>90s Supermodel</strong><span>Yumuşak film havası</span></button>
+<button class="effect" data-effect="disposable"><strong>Disposable Camera</strong><span>Grenli kompakt kamera</span></button>
+<button class="effect" data-effect="luxury"><strong>Luxury Portrait</strong><span>Koyu ve zarif tonlar</span></button>
+</div>
+<div class="section"><h2>Fine Adjustments</h2><small>İnce ayar</small></div>
+<div class="controls">
+<div class="control"><div class="controltop"><label for="brightness">Parlaklık</label><output id="brightnessVal">100%</output></div><input id="brightness" type="range" min="50" max="160" value="100"></div>
+<div class="control"><div class="controltop"><label for="contrast">Kontrast</label><output id="contrastVal">100%</output></div><input id="contrast" type="range" min="50" max="170" value="100"></div>
+<div class="control"><div class="controltop"><label for="warmth">Sıcaklık</label><output id="warmthVal">0</output></div><input id="warmth" type="range" min="-40" max="40" value="0"></div>
+</div>
+<div class="actions"><button class="secondary" id="reset" disabled>↺ Sıfırla</button><button class="primary" id="download" disabled>Fotoğrafı indir ↓</button></div>
+<p class="note">Not: Bu sürüm efekt ve renk düzenlemesi uygular; henüz üretken yapay zekâ ile yüz/nesne değiştirme veya gelişmiş AI rötuşu yapmaz. Orijinal fotoğrafın kendisi değiştirilmez; dışa aktarılan yeni bir kopya oluşturulur.</p>
+</main>
+<footer>BERORA STUDIO · MADE WITH CARE</footer>
+<script>
+const fileInput=document.getElementById('photo'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const empty=document.getElementById('empty'),downloadBtn=document.getElementById('download'),resetBtn=document.getElementById('reset');
+let original=null,currentEffect='g7',fileName='berora-photo';
+const presets={
+g7:{b:108,c:112,w:4,s:0,v:0,flash:0},
+pap:{b:119,c:128,w:2,s:2,v:0,flash:1},
+vintage:{b:103,c:88,w:12,s:22,v:0,fade:1},
+cinema:{b:94,c:132,w:-5,s:0,v:1},
+golden:{b:110,c:108,w:24,s:0,v:0},
+'90s':{b:106,c:94,w:9,s:15,v:0,fade:1},
+disposable:{b:112,c:118,w:7,s:38,v:0,grain:1},
+luxury:{b:96,c:125,w:5,s:0,v:2}
+};
+function draw(){
+ if(!original)return;
+ const p=presets[currentEffect],brightness=+document.getElementById('brightness').value,contrast=+document.getElementById('contrast').value,warmth=+document.getElementById('warmth').value;
+ const b=brightness*p.b/100,c=contrast*p.c/100,w=warmth+p.w;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.filter=`brightness(${b}%) contrast(${c}%) saturate(${100+p.s}%) sepia(${Math.max(0,w)*.45}%)`;
+ ctx.drawImage(original,0,0,canvas.width,canvas.height);ctx.filter='none';
+ let img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
+ for(let i=0;i<d.length;i+=4){
+   let warm=w*0.48, cool=Math.max(0,-w)*0.35;
+   d[i]=Math.min(255,Math.max(0,d[i]+warm-cool));
+   d[i+1]=Math.min(255,Math.max(0,d[i+1]+warm*.18));
+   d[i+2]=Math.min(255,Math.max(0,d[i+2]-warm*.55+cool));
+   if(p.fade){d[i]=d[i]*.94+12;d[i+1]=d[i+1]*.94+10;d[i+2]=d[i+2]*.94+8;}
+ }
+ ctx.putImageData(img,0,0);
+ if(p.v){const g=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.width*.12,canvas.width/2,canvas.height/2,canvas.width*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,p.v===2?'rgba(0,0,0,.42)':'rgba(0,0,0,.27)');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);}
+ if(p.flash){const g=ctx.createRadialGradient(canvas.width*.5,canvas.height*.32,0,canvas.width*.5,canvas.height*.32,canvas.width*.72);g.addColorStop(0,'rgba(255,245,225,.13)');g.addColorStop(1,'rgba(255,245,225,0)');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);}
+ if(p.grain){let noise=ctx.getImageData(0,0,canvas.width,canvas.height),a=noise.data;for(let i=0;i<a.length;i+=4){let n=(Math.random()-.5)*13;a[i]+=n;a[i+1]+=n;a[i+2]+=n;}ctx.putImageData(noise,0,0);}
+}
+fileInput.addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ fileName=(f.name||'berora-photo').replace(/\.[^.]+$/,'');
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{original=img;const max=2200,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);canvas.style.display='block';empty.style.display='none';downloadBtn.disabled=false;resetBtn.disabled=false;draw();URL.revokeObjectURL(url);};
+ img.onerror=()=>{alert('Fotoğraf açılamadı. Lütfen JPG veya PNG deneyin.');URL.revokeObjectURL(url);};img.src=url;
+});
+document.querySelectorAll('.effect').forEach(btn=>btn.addEventListener('click',()=>{currentEffect=btn.dataset.effect;document.querySelectorAll('.effect').forEach(x=>x.classList.toggle('active',x===btn));draw();}));
+['brightness','contrast','warmth'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const v=e.target.value;document.getElementById(id+'Val').textContent=id==='warmth'?v:(v+'%');draw();}));
+resetBtn.addEventListener('click',()=>{currentEffect='g7';document.querySelectorAll('.effect').forEach(x=>x.classList.toggle('active',x.dataset.effect==='g7'));document.getElementById('brightness').value=100;document.getElementById('contrast').value=100;document.getElementById('warmth').value=0;['brightness','contrast','warmth'].forEach(id=>document.getElementById(id+'Val').textContent=id==='warmth'?'0':'100%');draw();});
+downloadBtn.addEventListener('click',()=>{if(!original)return;canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=`${fileName}-BERORA.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/jpeg',.94);});
+</script>
+</body></html>
